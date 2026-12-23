@@ -3,17 +3,103 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Match-Set · Jadwal, skor, dan klasemen mabar tennis dan padel</title>
-<meta name="description" content="Tempel nama pemain, pilih format, round langsung jadi. Gratis tanpa daftar, jalan tanpa internet, 4–32 pemain.">
+<title>Match-Set · Aplikasi jadwal dan skor mabar tennis &amp; padel</title>
+<meta name="description" content="Aplikasi web untuk mabar tennis dan padel: buat jadwal, catat skor, klasemen terhitung otomatis. Gratis tanpa daftar, jalan tanpa internet, 4–32 pemain.">
+<link rel="canonical" href="https://matchset.id/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Match-Set">
+<meta property="og:locale" content="id_ID">
+<meta property="og:url" content="https://matchset.id/">
+<meta property="og:title" content="Match-Set · Aplikasi jadwal dan skor mabar tennis &amp; padel">
+<meta property="og:description" content="Aplikasi web untuk mabar tennis dan padel: buat jadwal, catat skor, klasemen terhitung otomatis. Gratis tanpa daftar, jalan tanpa internet, 4–32 pemain.">
+<meta property="og:image" content="https://matchset.id/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Match-Set: mabar tennis dan padel, beres dari satu HP">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B110F">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<!-- Font dari Google Fonts untuk sekarang; self-host + subset = tugas deploy (tech-infra). -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@100..120,700..900&family=Red+Hat+Text:wght@400;500;700&family=DotGothic16&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/red-hat-text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://matchset.id/#penjual",
+   "name": "Yanda Labs",
+   "url": "https://matchset.id/",
+   "logo": "https://matchset.id/apple-touch-icon.png",
+   "email": "mindplaystudiosoff@gmail.com"
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://matchset.id/#situs",
+   "name": "Match-Set",
+   "url": "https://matchset.id/",
+   "inLanguage": "id",
+   "publisher": {
+    "@id": "https://matchset.id/#penjual"
+   }
+  },
+  {
+   "@type": "WebApplication",
+   "@id": "https://matchset.id/#app",
+   "name": "Match-Set",
+   "url": "https://matchset.id/",
+   "description": "Aplikasi web untuk membuat jadwal, mencatat skor, dan menghitung klasemen mabar tennis dan padel.",
+   "applicationCategory": "SportsApplication",
+   "operatingSystem": "Web",
+   "inLanguage": "id",
+   "image": "https://matchset.id/img/og.png",
+   "publisher": {
+    "@id": "https://matchset.id/#penjual"
+   },
+   "offers": [
+    {
+     "@type": "Offer",
+     "name": "Gratis",
+     "price": 0,
+     "priceCurrency": "IDR",
+     "url": "https://matchset.id/harga/"
+    },
+    {
+     "@type": "Offer",
+     "name": "1 bulan",
+     "price": 49000,
+     "priceCurrency": "IDR",
+     "url": "https://matchset.id/harga/"
+    },
+    {
+     "@type": "Offer",
+     "name": "3 bulan",
+     "price": 99000,
+     "priceCurrency": "IDR",
+     "url": "https://matchset.id/harga/"
+    },
+    {
+     "@type": "Offer",
+     "name": "1 tahun",
+     "price": 349000,
+     "priceCurrency": "IDR",
+     "url": "https://matchset.id/harga/"
+    },
+    {
+     "@type": "Offer",
+     "name": "Tiket 1 turnamen",
+     "price": 15000,
+     "priceCurrency": "IDR",
+     "url": "https://matchset.id/harga/"
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -39,7 +125,7 @@
   <svg class="lines" viewBox="0 0 800 400" aria-hidden="true"><use href="#court"/></svg>
   <div class="wrap">
     <h1 id="h-hero">Mabar tennis dan padel, <em>beres dari satu HP.</em></h1>
-    <p class="lede">Tempel nama pemain, pilih format, round langsung jadi. Skor masuk, klasemen ikut terhitung.</p>
+    <p class="lede">Match-Set adalah aplikasi web untuk membuat jadwal, mencatat skor, dan menghitung klasemen mabar tennis dan padel.</p>
     <div class="cta">
       <a class="btn btn-main" href="https://asepsugi.github.io/match-addict/">Buka app <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <a class="btn btn-line" href="#harga">Lihat harga</a>
@@ -50,9 +136,9 @@
       <div><b class="num">4–32</b><span>Pemain</span></div>
     </div>
     <div class="trio">
-      <div class="phone side"><img src="img/07b.png" width="390" height="844" alt="Input skor Court 2: Eko M dan Fajar K menang 6–4 atas Gina R dan Hana T"></div>
-      <div class="phone"><img src="img/06f.png" width="390" height="844" alt="Jadwal Round 3 padel Americano 21: Andi P dan Dewant R unggul 13–8 di Court 1, Court 2 menunggu skor"></div>
-      <div class="phone side"><img src="img/11a.png" width="390" height="844" alt="Poster podium Mabar Jumat PB Garuda untuk dibagikan ke grup"></div>
+      <div class="phone side"><img src="img/07b-780.webp" srcset="img/07b-480.webp 480w, img/07b-780.webp 780w" sizes="(max-width: 760px) 170px, 240px" width="390" height="844" alt="Input skor Court 2: Eko M dan Fajar K menang 6–4 atas Gina R dan Hana T"></div>
+      <div class="phone"><img src="img/06f-780.webp" srcset="img/06f-480.webp 480w, img/06f-780.webp 780w" sizes="(max-width: 760px) 210px, 272px" width="390" height="844" alt="Jadwal Round 3 padel Americano 21: Andi P dan Dewant R unggul 13–8 di Court 1, Court 2 menunggu skor" fetchpriority="high"></div>
+      <div class="phone side"><img src="img/18a-780.webp" srcset="img/18a-480.webp 480w, img/18a-780.webp 780w" sizes="(max-width: 760px) 170px, 240px" width="390" height="844" alt="Poster podium klasemen akhir: Indra Wijaya dan Joko Susilo di peringkat 1"></div>
     </div>
   </div>
 </section>
@@ -61,34 +147,33 @@
   <div class="wrap">
     <div class="sec-h"><h2 id="h-cara">Lima langkah, satu malam mabar</h2></div>
     <ol class="steps">
-      <li class="step"><div class="shot"><div class="phone"><img src="img/01a.png" width="390" height="844" loading="lazy" alt="Beranda: pilih Tennis atau Padel"></div></div><span class="n num">1</span><h3>Mulai turnamen</h3><p>Pilih tennis atau padel, tempel nama pemain dari grup.</p></li>
-      <li class="step"><div class="shot"><div class="phone"><img src="img/03a.png" width="390" height="844" loading="lazy" alt="Atur turnamen: Fixed, Mixed, atau Mexicano"></div></div><span class="n num">2</span><h3>Atur format</h3><p>Mode, format skor, court, dan jam booking.</p></li>
-      <li class="step"><div class="shot"><div class="phone"><img src="img/06f.png" width="390" height="844" loading="lazy" alt="Jadwal Round 3 dengan dua court"></div></div><span class="n num">3</span><h3>Buat round</h3><p>Pasangan dan court diatur otomatis.</p></li>
-      <li class="step"><div class="shot"><div class="phone"><img src="img/07b.png" width="390" height="844" loading="lazy" alt="Input skor 6–4"></div></div><span class="n num">4</span><h3>Isi skor</h3><p>Ketuk match, ketik angka, simpan.</p></li>
-      <li class="step"><div class="shot"><div class="phone"><img src="img/11a.png" width="390" height="844" loading="lazy" alt="Poster podium Bagikan"></div></div><span class="n num">5</span><h3>Bagikan hasil</h3><p>Poster podium dan caption ke grup.</p></li>
+      <li class="step"><div class="shot"><div class="phone"><img src="img/02b-780.webp" srcset="img/02b-480.webp 480w, img/02b-780.webp 780w" sizes="(max-width: 760px) 170px, 240px" width="390" height="844" loading="lazy" alt="Layar Pemain dengan delapan nama yang ditempel"></div></div><span class="n num">1</span><h3>Mulai turnamen</h3><p>Pilih tennis atau padel, tempel nama pemain dari grup.</p></li>
+      <li class="step"><div class="shot"><div class="phone"><img src="img/03a-780.webp" srcset="img/03a-480.webp 480w, img/03a-780.webp 780w" sizes="(max-width: 760px) 170px, 240px" width="390" height="844" loading="lazy" alt="Atur turnamen: Fixed, Mixed, atau Mexicano"></div></div><span class="n num">2</span><h3>Atur format</h3><p>Mode, format skor, court, dan jam booking.</p></li>
+      <li class="step"><div class="shot"><div class="phone"><img src="img/16a-780.webp" srcset="img/16a-480.webp 480w, img/16a-780.webp 780w" sizes="(max-width: 760px) 170px, 240px" width="390" height="844" loading="lazy" alt="Jadwal Round 1 di dua court"></div></div><span class="n num">3</span><h3>Buat round</h3><p>Pasangan dan court diatur otomatis.</p></li>
+      <li class="step"><div class="shot"><div class="phone"><img src="img/07a-780.webp" srcset="img/07a-480.webp 480w, img/07a-780.webp 780w" sizes="(max-width: 760px) 170px, 240px" width="390" height="844" loading="lazy" alt="Input skor Court 2 sebelum diisi"></div></div><span class="n num">4</span><h3>Isi skor</h3><p>Ketuk match, ketik angka, simpan.</p></li>
+      <li class="step"><div class="shot"><div class="phone"><img src="img/11b-780.webp" srcset="img/11b-480.webp 480w, img/11b-780.webp 780w" sizes="(max-width: 760px) 170px, 240px" width="390" height="844" loading="lazy" alt="Poster klasemen lengkap untuk dibagikan"></div></div><span class="n num">5</span><h3>Bagikan hasil</h3><p>Poster podium dan caption ke grup.</p></li>
     </ol>
   </div>
 </section>
 
 <section class="sec" id="fitur" aria-labelledby="h-fitur">
   <div class="wrap">
-    <div class="sec-h"><h2 id="h-fitur">Yang dipakai klub tiap minggu</h2></div>
+    <div class="sec-h"><h2 id="h-fitur">Fitur untuk mabar klub</h2></div>
     <div class="bento">
       <article class="card c4 row">
         <div>
           <h3>Fixed, Mixed, atau Mexicano</h3>
-          <p>Pasangan tetap, ganti partner tiap round, atau pasangan dari klasemen.</p>
-          <div class="modes"><div><b>Fixed</b><span>Pasangan tetap</span></div><div><b>Mixed</b><span>Ganti partner</span></div><div><b>Mexicano</b><span>Dari klasemen</span></div></div>
+          <div class="modes"><div><b>Fixed</b><span>Pasangan sama dari awal sampai akhir, dan semua pasangan saling bertemu.</span></div><div><b>Mixed</b><span>Partner dan lawan berganti tiap round, jumlah main antar pemain dijaga rata.</span></div><div><b>Mexicano</b><span>Round 1 diundi. Setelah itu yang peringkatnya berdekatan main satu court, jadi match makin seimbang.</span></div></div>
         </div>
-        <div class="shot"><div class="phone"><img src="img/16b.png" width="390" height="844" loading="lazy" alt="Round 2 Mexicano padel di dua court"></div></div>
+        <div class="shot"><div class="phone"><img src="img/16b-780.webp" srcset="img/16b-480.webp 480w, img/16b-780.webp 780w" sizes="(max-width: 760px) 170px, 240px" width="390" height="844" loading="lazy" alt="Round 2 Mexicano padel di dua court"></div></div>
       </article>
       <article class="card c2">
         <h3>Format skor klub</h3>
-        <ul class="rows"><li>Race to 6<span class="num">6–4</span></li><li>Best of 8<span class="num">5–3</span></li><li>Americano 21<span class="num">13–8</span></li></ul>
+        <ul class="rows"><li><div><b>Race to 6</b><small>Yang duluan dapat 6 game menang.</small></div><span class="num">6–4</span></li><li><div><b>Best of 8</b><small>Paling banyak 8 game. Yang dapat lebih banyak menang.</small></div><span class="num">5–3</span></li><li><div><b>Americano 21</b><small>Satu reli satu poin, paling banyak 21 poin per match.</small></div><span class="num">13–8</span></li></ul>
       </article>
-      <article class="card c2"><span class="tag"><svg aria-hidden="true"><use href="#i-lock"/></svg>Memulai live: berbayar</span><h3>Live score buat penonton</h3><p>Kirim link, yang nonton lihat skor dari HP sendiri.</p><div class="shot"><div class="phone"><img src="img/12i.png" width="390" height="844" loading="lazy" alt="Halaman penonton live score Round 2: Court 1 selesai 6–4"></div></div></article>
-      <article class="card c2"><h3>Klasemen otomatis</h3><p>Win %, Total Point, atau Point %.</p><div class="shot"><div class="phone"><img src="img/09b.png" width="390" height="844" loading="lazy" alt="Klasemen Mixed Win %: Andi P dan Dewant R di peringkat 1"></div></div></article>
-      <article class="card c2"><span class="tag"><svg aria-hidden="true"><use href="#i-lock"/></svg>Berbayar</span><h3>Group - Playoff</h3><p>2, 3, atau 4 grup, lalu bagan sampai final.</p><div class="shot"><div class="phone"><img src="img/21d.png" width="390" height="844" loading="lazy" alt="Bagan semifinal dan final Group - Playoff"></div></div></article>
+      <article class="card c2"><span class="tag"><svg aria-hidden="true"><use href="#i-lock"/></svg>Berbayar</span><h3>Live score buat penonton</h3><p>Kirim link, penonton lihat skor gratis dari HP sendiri.</p><div class="shot"><div class="phone"><img src="img/12i-780.webp" srcset="img/12i-480.webp 480w, img/12i-780.webp 780w" sizes="(max-width: 760px) 170px, 240px" width="390" height="844" loading="lazy" alt="Halaman penonton live score Round 2: Court 1 selesai 6–4"></div></div></article>
+      <article class="card c2"><h3>Klasemen otomatis</h3><p>Win %, Total Point, atau Point %.</p><div class="shot"><div class="phone"><img src="img/09b-780.webp" srcset="img/09b-480.webp 480w, img/09b-780.webp 780w" sizes="(max-width: 760px) 170px, 240px" width="390" height="844" loading="lazy" alt="Klasemen Mixed Win %: Andi P dan Dewant R di peringkat 1"></div></div></article>
+      <article class="card c2"><span class="tag"><svg aria-hidden="true"><use href="#i-lock"/></svg>Berbayar</span><h3>Group - Playoff</h3><p>2, 3, atau 4 grup, lalu bagan sampai final.</p><div class="shot"><div class="phone"><img src="img/21d-780.webp" srcset="img/21d-480.webp 480w, img/21d-780.webp 780w" sizes="(max-width: 760px) 170px, 240px" width="390" height="844" loading="lazy" alt="Bagan semifinal dan final Group - Playoff"></div></div></article>
       <article class="card c3"><span class="tag"><svg aria-hidden="true"><use href="#i-lock"/></svg>Berbayar</span><h3>Co-host di HP kedua</h3><p>Teman di court lain ikut isi skor.</p><div class="duo"><div><b>HP host</b><span>Court 1</span></div><div><b>HP co-host</b><span>Court 2</span></div></div></article>
       <article class="card c3"><span class="tag"><svg aria-hidden="true"><use href="#i-lock"/></svg>Berbayar</span><h3>Sparing dua klub</h3><p>Partner sesama klub, lawan klub sebelah.</p><div class="duo"><div><b>PB Garuda</b><span>Klub 1</span></div><div><b>Matcha Club</b><span>Klub 2</span></div></div></article>
     </div>
@@ -98,6 +183,8 @@
 <section class="sec" id="harga" aria-labelledby="h-harga">
   <div class="wrap">
     <div class="sec-h"><h2 id="h-harga">Gratis untuk mabar biasa</h2></div>
+    <!-- SEMENTARA-4.0: hapus baris .soon ini saat 4.0 tayang (MN-36) -->
+    <p class="soon">Langganan dan tiket dibuka bersama versi 4.0.</p>
     <div class="pricing">
       <div class="tier">
         <h3>Gratis</h3><p class="sub">Tanpa akun · jalan offline</p>
@@ -125,8 +212,8 @@
         </ul>
         <ul class="plans" aria-label="Paket">
           <li class="plan"><div><b>1 bulan</b><small>30 hari</small></div><span class="num">Rp49<span class="sep">.</span>000</span></li>
-          <li class="plan"><div><b>3 bulan</b><small>90 hari · 3 × 1 bulan</small></div><span class="price"><s class="num was"><span class="vh">Setara </span>Rp147<span class="sep">.</span>000</s><span class="num">Rp99<span class="sep">.</span>000</span></span></li>
-          <li class="plan"><div><b>1 tahun</b><small>365 hari · 12 × 1 bulan</small></div><span class="price"><s class="num was"><span class="vh">Setara </span>Rp588<span class="sep">.</span>000</s><span class="num">Rp349<span class="sep">.</span>000</span></span></li>
+          <li class="plan"><div><b>3 bulan <span class="save">Hemat 32%</span></b><small>90 hari · 3 × 1 bulan</small></div><span class="price"><s class="was"><span class="vh">Setara </span>Rp147<span class="sep">.</span>000</s><span class="num">Rp99<span class="sep">.</span>000</span></span></li>
+          <li class="plan"><div><b>1 tahun <span class="save">Hemat 40%</span></b><small>365 hari · 12 × 1 bulan</small></div><span class="price"><s class="was"><span class="vh">Setara </span>Rp588<span class="sep">.</span>000</s><span class="num">Rp349<span class="sep">.</span>000</span></span></li>
           <li class="plan"><div><b>1 turnamen</b><small>Tiket · 48 jam sejak dipakai</small></div><span class="num">Rp15<span class="sep">.</span>000</span></li>
         </ul>
         <ul class="terms">
@@ -146,7 +233,7 @@
     <div class="faq">
       <details open><summary>Perlu daftar akun?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Tidak untuk main gratis. Masuk dengan Google hanya untuk langganan atau tiket.</p></details>
       <details open><summary>Bisa tanpa internet?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Bisa. Buka app sekali saat online, setelah itu jadwal, skor, dan klasemen jalan offline. Live score dan undang co-host butuh internet.</p></details>
-      <details open><summary>Ada pemain yang telat atau absen?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Ganti pemain absen dan perbaiki nama selalu gratis. Di Mixed dan Mexicano, yang datang bisa ditambahkan di tengah turnamen, dan di Mixed dia diprioritaskan main sampai jumlah mainnya menyusul. Menambah pemain, court, atau jam di atas jumlah saat mulai perlu Trial, langganan, atau tiket.</p></details>
+      <details open><summary>Ada pemain yang telat atau absen?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Mengganti pemain absen selalu gratis. Di Mixed dan Mexicano, pemain yang telat bisa ditambahkan di tengah turnamen. Kalau jumlahnya jadi lebih banyak dari saat mulai, perlu langganan atau tiket.</p></details>
       <details><summary>Berapa pemain dan court?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>4 sampai 32 pemain, 1 sampai 10 court, masing-masing dengan jam booking sendiri.</p></details>
       <details><summary>Bayar pakai apa?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>QRIS lewat Midtrans, dari e-wallet atau m-banking yang mendukung QRIS. Bayar di muka per periode, tanpa tagihan otomatis.</p></details>
       <details><summary>Bukti bayarnya di mana?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Nomor order dan waktu bayar tercatat di Profil.</p></details>
@@ -169,7 +256,7 @@
   <div class="wrap">
     <a class="wm" href="./" aria-label="Match-Set, beranda">Match<span class="hy" aria-hidden="true"></span>Set</a>
     <nav aria-label="Kaki"><a href="harga/">Harga</a><a href="syarat/">Syarat</a><a href="privasi/">Privasi</a><a href="refund/">Refund</a><a href="kontak/">Kontak</a></nav>
-    <small>matchset.id · dijual oleh Yanda Labs · mindplaystudiosoff@gmail.com</small>
+    <small>© 2026 Match-Set by Yanda Labs. All rights reserved.</small>
   </div>
 </footer>
 </body>
