@@ -87,11 +87,11 @@ p { margin: 0; text-wrap: pretty; }
 .hero .cta { display: flex; justify-content: center; gap: 12px; margin-top: 32px; }
 
 /* .board — papan skor fakta di hero */
-.board { display: inline-flex; margin-top: 32px; border: 1px solid var(--edge); border-radius: 12px; background: var(--board); text-align: left; }
+.board { display: inline-flex; margin-top: 32px; border: 1px solid var(--edge); border-radius: 12px; background: var(--board); text-align: center; }
 .board div { padding: 12px 22px; border-left: 1px solid var(--edge); }
 .board div:first-child { border-left: 0; }
-.board b { display: block; font-size: 28px; line-height: 1.15; color: var(--amber); }
-.board span { font-size: 14px; color: var(--text-2); }
+.board b { display: block; font-size: 28px; line-height: 1.15; word-spacing: -.22em; color: var(--amber); } /* spasi DotGothic16 selebar satu sel */
+.board span { display: block; margin-top: 4px; font-size: 14px; line-height: 1.35; color: var(--text-2); }
 
 .trio { display: flex; justify-content: center; align-items: flex-start; gap: 28px; margin-top: 64px; height: 470px; }
 .trio .phone { width: 272px; flex: none; }
@@ -306,7 +306,7 @@ a.crow:hover { background: var(--tile); }
   .hero .lede { font-size: 17px; margin-top: 16px; }
   .hero .cta { flex-direction: column; }
   .board { display: flex; width: 100%; }
-  .board div { flex: 1; padding: 10px 12px; }
+  .board div { flex: 1; padding: 12px 6px; }
   .board b { font-size: 21px; }
   .board span { font-size: 13px; }
   .hero .lines { width: 760px; bottom: -120px; }
@@ -372,3 +372,4 @@ a.crow:hover { background: var(--tile); }
   .top nav a { padding: 0 5px; }
   .top .btn { padding: 0 12px; font-size: 14px; }
 }
+@media (max-width: 340px) { .board div { padding: 12px 4px; } .board span { font-size: 12px; } }
