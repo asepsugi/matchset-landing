@@ -1,7 +1,6 @@
-Anybody, Red Hat Text, DotGothic16: subset Latin + instance, diubah dari google/fonts. Lisensi SIL OFL 1.1 di bawah.
+Anybody, Red Hat Text: subset Latin, diubah dari google/fonts. Lisensi SIL OFL 1.1 di bawah.
 Copyright 2020 The Anybody Project Authors (https://github.com/Etcetera-Type-Co/Anybody)
 Copyright 2024 The Red Hat Project Authors (https://github.com/RedHatOfficial/RedHatFont)
-Copyright 2020 The DotGothic16 Project Authors (https://github.com/fontworks-fonts/DotGothic16)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
