@@ -3,8 +3,9 @@
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,OUT='cubic-bezier(.23,1,.32,1)',IO='cubic-bezier(.77,0,.175,1)';
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-// jalankan sekali saat elemen pertama kali terlihat
+// jalankan sekali saat elemen pertama kali terlihat; ulang() menambah: main lagi tiap kursor masuk ke kotaknya
 const once=(el,f,t=.45)=>{if(!el||calm)return;const o=new IntersectionObserver(x=>{if(x[0].isIntersecting){o.disconnect();f(el)}},{threshold:t});o.observe(el)};
+const ulang=(el,f,t)=>{if(!el||calm)return;once(el,f,t);el.closest('.cd').addEventListener('pointerenter',()=>f(el))};
 
 // ---- demo di HP tengah: isi skor sampai round baru
 const demo=$('#demo'),F=$$('.ph',demo),ring=$('.tap',demo),btn=$('#jeda');let at=0,run=!calm,seen=false;
@@ -50,15 +51,52 @@ let touched=false;segs.forEach((s,i)=>s.onclick=()=>{touched=true;rank(i)});once
 
 // ---- live score: skor host menyeberang ke HP penonton
 const rl=$('#relay');if(rl){const v=$$('.see .ph',rl),b=$('.arc circle',rl),set=x=>{v[0].style.visibility=x?'hidden':'visible';v[1].style.visibility=x?'visible':'hidden'};set(1);
-  const send=async()=>{set(0);b.style.opacity=1;await wait(500);const p=$('.arc path',rl),L=p.getTotalLength(),t0=performance.now();
+  let sibuk=false;const send=async()=>{if(sibuk)return;sibuk=true;set(0);await wait(500);const p=$('.arc path',rl),M=p.getScreenCTM().inverse();
+    // dari tombol Simpan skor di HP host ke skor match yang berubah di HP penonton, dihitung dari letaknya saat itu
+    const di=e=>{const r=e.getBoundingClientRect();return new DOMPoint(r.x+r.width/2,r.y+r.height/2).matrixTransform(M)},[u,w]=[di($$('button',rl).find(e=>e.textContent.trim()==='Simpan skor')),di($('[data-live] .sc',v[1]))];
+    p.setAttribute('d',`M${u.x} ${u.y}Q${(u.x+w.x)/2} ${Math.min(u.y,w.y)-60} ${w.x} ${w.y}`);b.setAttribute('cx',u.x);b.setAttribute('cy',u.y);b.style.opacity=1;const L=p.getTotalLength(),t0=performance.now();
     await new Promise(r=>(function f(t){let q=Math.min(1,Math.max(0,(t-t0)/800));q=q<.5?2*q*q:1-2*(1-q)*(1-q);const c=p.getPointAtLength(L*q);b.setAttribute('cx',c.x);b.setAttribute('cy',c.y);q<1?requestAnimationFrame(f):r()})(t0));
-    set(1);$('[data-live]',v[1])?.animate([{background:'#cde84a'},{background:'transparent'}],{duration:900,easing:'ease-out'});b.animate([{opacity:1},{opacity:0}],{duration:200});b.style.opacity=0};once(rl,send,.6)}
+    set(1);$('[data-live]',v[1])?.animate([{background:'#cde84a'},{background:'transparent'}],{duration:900,easing:'ease-out'});b.animate([{opacity:1},{opacity:0}],{duration:200});b.style.opacity=0;sibuk=false};ulang(rl,send,.6)}
 
 // ---- co-host: dua HP mengisi court masing-masing
-once($('#co'),el=>$$('.sc',el).forEach((s,i)=>s.animate([{opacity:0,transform:'scale(1.3)'},{opacity:1,transform:'none'}],{duration:260,delay:500+i*650,easing:OUT,fill:'backwards'})),.8);
+ulang($('#co'),el=>{const S=$$('.sc',el);if(S.some(s=>s.getAnimations().length))return;S.forEach((s,i)=>s.animate([{opacity:0,transform:'scale(1.3)'},{opacity:1,transform:'none'}],{duration:260,delay:500+i*650,easing:OUT,fill:'backwards'}))},.8);
 // ---- bagan: terisi dari babak awal sampai Final
-once($('#bg'),el=>{const R=$$('rect',el),T=$$('text',el),D=[0,120,240,360,800,900,1350,1450];R.forEach((r,i)=>{r.animate([{fill:'#f1f5f2'},{fill:'#164e8c'}],{duration:260,delay:300+D[i],fill:'backwards'});T[i].animate([{fill:'#52625a'},{fill:'#fff'}],{duration:260,delay:300+D[i],fill:'backwards'})})},.8);
-// ---- penutup: satu reli melewati net
-once($('.end'),el=>{const b=$('#reli',el),W=1160;b.style.opacity=1;const P=[[150,150],[1010,410],[190,430],[980,130]],k=[];for(let i=0;i<3;i++)for(let j=0;j<=12;j++){const q=j/12,z=Math.sin(q*Math.PI);k.push({transform:`translate(${P[i][0]+(P[i+1][0]-P[i][0])*q}px,${P[i][1]+(P[i+1][1]-P[i][1])*q}px) scale(${1+z*.7})`})}
-  b.animate(k,{duration:2700,fill:'forwards'})},.5);
+ulang($('#bg'),el=>{const R=$$('rect',el),T=$$('text',el),D=[0,120,240,360,800,900,1350,1450];if(R[0].getAnimations().length||R.at(-1).getAnimations().length)return;R.forEach((r,i)=>{r.animate([{fill:'#f1f5f2'},{fill:'#164e8c'}],{duration:260,delay:300+D[i],fill:'backwards'});T[i].animate([{fill:'#52625a'},{fill:'#fff'}],{duration:260,delay:300+D[i],fill:'backwards'})})},.8);
+// ---- penutup: satu reli padel tanpa henti dengan beberapa jenis pukulan; berhenti saat tidak terlihat
+const end=$('.end');if(end&&!calm){const b=$('#reli',end),N=12,mq=matchMedia('(max-width:760px)');let A=[],lihat=false;
+  // tiap baris satu titik sentuh dan jalan menuju titik berikutnya: [x lantai, y lantai, tinggi, lama ms, lambung, belok, putaran]
+  const LEBAR=[
+    [90,500,30,620,14,0,1],[960,512,0,240,8,0,1],            // drive lewat bawah kartu, memantul
+    [1075,500,35,1300,150,0,.5],                             // lob
+    [225,235,205,300,0,0,2.4],[985,118,0,240,30,0,1.6],      // smash dari udara, memantul tinggi
+    [1070,230,60,460,20,0,.8],                               // kena kaca belakang, turun
+    [1000,482,20,560,8,0,1.2],[215,512,0,230,8,0,1],        // bajada menyusur bawah
+    [110,500,28,520,10,0,1],                                 // drive ke pemain di net
+    [700,514,28,230,5,0,.8],[470,508,28,230,5,0,.8],[690,518,30,240,6,0,.8], // voli beruntun tanpa pantul
+    [455,508,28,300,4,0,1],[960,510,0,250,10,0,1],           // voli dalam, memantul
+    [1078,455,45,1350,230,0,.5],                             // lob balasan
+    [160,300,150,620,0,-125,-2.2],[970,172,0,200,6,0,-2],    // vibora: melengkung dengan putaran samping
+    [1078,235,20,420,34,0,-1],                               // meluncur ke kaca
+    [1068,500,30,620,14,0,1],[200,512,0,240,8,0,1]];         // drive balik, kembali ke awal
+  // layar sempit hanya menampilkan tengah lapangan: jalur di atas dan di bawah kartu
+  const SEMPIT=[
+    [400,500,25,420,10,0,1],[725,512,0,200,8,0,1],
+    [763,495,25,1000,165,0,.5],
+    [410,200,145,260,0,0,2.4],[735,92,0,200,20,0,1.6],
+    [768,180,60,450,16,0,.8],
+    [755,490,25,300,8,0,1],
+    [500,510,26,220,5,0,.8],[660,516,28,220,5,0,.8],[490,508,26,220,5,0,.8],[670,514,26,280,4,0,1],[430,512,0,200,8,0,1],
+    [396,480,30,1050,190,0,.5],
+    [750,200,130,480,0,-45,-2.2],[425,95,0,200,5,0,-2],
+    [394,170,20,450,20,0,-1]];
+  const jalur=()=>{const P=mq.matches?SEMPIT:LEBAR,L=P.reduce((n,p)=>n+p[3],0),bola=[],bayang=[],sudut=[[0,0]];let t=0,r=0;
+    P.forEach(([x,y,z,d,h,c,s],i)=>{const[u,v,w]=P[(i+1)%P.length];
+      for(let j=i?1:0;j<=N;j++){const q=j/N,m=4*q*(1-q),X=x+(u-x)*q,Y=y+(v-y)*q+c*m,Z=z+(w-z)*q+h*m,offset=Math.min(1,(t+d*q)/L);
+        bola.push({offset,transform:`translate(${X}px,${Y-Z}px) scale(${1+Z/700})`});bayang.push({offset,transform:`translate(${X+Z*.12}px,${Y+10}px) scale(${1+Z/500})`,opacity:.5/(1+Z/70)})}
+      t+=d;r+=(u>x?1:-1)*d*.42*s;sudut.push([t,r])});
+    // putaran penuh di akhir supaya sambungan ulangnya tidak melompat
+    const sisa=Math.round(r/360)*360-r,putar=sudut.map(([a,g])=>({offset:Math.min(1,a/L),transform:`rotate(${g+sisa*a/L}deg)`})),o={duration:L,iterations:Infinity};
+    A.forEach(a=>a.cancel());A=[b.animate(bola,o),$('.putar',b).animate(putar,o),$('.lantai',end).animate(bayang,o),...$$('.jejak',end).map((g,i)=>g.animate(bola,{...o,delay:(3-i)*26-L}))];if(!lihat)A.forEach(a=>a.pause())};
+  jalur();mq.addEventListener('change',jalur);$('.reli',end).style.opacity=1;
+  new IntersectionObserver(x=>{lihat=x[0].isIntersecting;A.forEach(a=>lihat?a.play():a.pause())}).observe(end)}
 }
