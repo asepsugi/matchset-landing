@@ -100,3 +100,14 @@ const end=$('.end');if(end&&!calm){const b=$('#reli',end),N=12,mq=matchMedia('(m
   jalur();mq.addEventListener('change',jalur);$('.reli',end).style.opacity=1;
   new IntersectionObserver(x=>{lihat=x[0].isIntersecting;A.forEach(a=>lihat?a.play():a.pause())}).observe(end)}
 }
+
+// ---- hitungan pemakaian (keputusan 304): hanya nama kejadian, tanpa cookie atau kode perangkat; server menyimpan jumlah per hari.
+// no-cors: jawabannya tidak dibaca, jadi API tidak perlu membuka CORS untuk situs ini.
+{
+const hit=e=>{if(location.hostname==='matchset.id')fetch('https://api.matchset.id/v1/hit',{method:'POST',mode:'no-cors',credentials:'omit',keepalive:true,body:JSON.stringify({e})}).catch(()=>{})};
+const u=new URL(location.href),d=u.searchParams.get('dari');
+hit(d==='hasil'||d==='live'?'landing_'+d:'landing');
+// link yang diteruskan pengunjung tidak boleh terhitung dari caption atau live lagi
+if(d!==null){u.searchParams.delete('dari');history.replaceState(null,'',u)}
+document.addEventListener('click',e=>{if(e.target.closest('a[href="https://app.matchset.id/"]'))hit('buka_app')});
+}

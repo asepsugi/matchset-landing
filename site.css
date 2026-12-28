@@ -146,6 +146,10 @@ width:390px;height:844px;flex:none;background:#fff;color:var(--ink);font:500 16p
 /* Logo di depan wordmark (283): warna untuk latar putih. */
 .ph .wm::before,.po .wm::before{content:"";display:inline-block;height:1.12em;width:1.198em;margin-right:.34em;vertical-align:-.2em;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22110 120 770 720%22%3E%3Cmask id=%22m%22 maskUnits=%22userSpaceOnUse%22 x=%220%22 y=%220%22 width=%221024%22 height=%221024%22%3E%3Cpath d=%22M0 0H1024V1024H0Z%22 fill=%22%23fff%22/%3E%3Ccircle cx=%22540.4%22 cy=%22339.2%22 r=%22215.9%22 fill=%22%23000%22/%3E%3C/mask%3E%3Cpath d=%22M123.6 796.7L191.9 409.7L866.1 409.7L797.9 796.7L651.7 796.7L679 641.9L456.2 822.5L297.1 641.9L269.8 796.7Z%22 fill=%22%23164e8c%22 stroke=%22%23164e8c%22 stroke-width=%2220.6%22 stroke-linejoin=%22round%22 mask=%22url(%23m)%22/%3E%3Cmask id=%22ms%22 maskUnits=%22userSpaceOnUse%22 x=%220%22 y=%220%22 width=%221024%22 height=%221024%22%3E%3Cpath d=%22M0 0H1024V1024H0Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M593.3 136.4C561.5 272.2 395.8 233.4 346.4 377.9M743.1 318C607.4 325.1 614.4 490.8 466.3 524.3%22 stroke=%22%23000%22 stroke-width=%2230%22 fill=%22none%22/%3E%3C/mask%3E%3Ccircle cx=%22540.4%22 cy=%22339.2%22 r=%22176.3%22 fill=%22%239fbb1e%22 mask=%22url(%23ms)%22/%3E%3C/svg%3E") center/contain no-repeat}
 .po .pf{gap:10px;line-height:16px}
+/* Alamat di kaki poster (301) */
+.po .mk{display:block;flex:none}.po .mk .wm{display:block}.po .mk small{display:block;font:500 9.5px/11px "Red Hat Text","Red Hat pengganti",system-ui,sans-serif;color:#52625a;margin:0 0 -3px 21.5px}
+/* Pemberitahuan privasi di Beranda (305) */
+.ph .nt{background:var(--wash);border:0;border-radius:14px;padding:0 4px 0 16px;margin:8px 0 12px;min-height:52px}
 
 
 .ph .offl{flex:none;margin:2px 16px 6px;min-height:40px;border-radius:12px;background:var(--wash);display:flex;align-items:center;gap:10px;padding:0 14px;font-size:15px;color:var(--ink)}.ph .offl svg{color:var(--ink2)}
@@ -153,6 +157,9 @@ width:390px;height:844px;flex:none;background:#fff;color:var(--ink);font:500 16p
 .x13.ph .dk{flex-direction:column;align-items:stretch;gap:8px}.x13.ph .dk .bn.hb{width:100%}.x13.ph .dk .m{flex:none;text-align:center}
 .x13.ph .mt{grid-template-columns:minmax(0,1fr) 128px minmax(0,1fr);padding:12px 0}.x13.ph .ct{max-width:128px}
 .x13.ph .tr{grid-template-columns:34px minmax(0,1fr) 66px 48px 66px}.x13.ph .th{white-space:nowrap;font-size:15.6px}.x13.ph .tabs{height:92px}
+/* Layar lebar (W1, W2) */
+.dsk{width:1280px;height:800px;background:#f1f5f2;display:flex;justify-content:center}.dsk .ph{height:800px;border-radius:0;box-shadow:0 0 0 1px #e1e8e4}
+.dsk .tabs{height:58px;padding:6px 8px 0}.dsk .wrow{flex:1;min-height:0;display:flex}.dsk .wcol{flex:1;min-width:0;display:flex;flex-direction:column}.dsk .wcol+.wcol{border-left:1px solid var(--line)}.dsk .wcol h2{padding:12px 16px 6px}
 
 /* ===== Landing v3: malam di luar, lapangan biru dan panel app putih di dalam ===== */
 :root{color-scheme:dark;--night:#0b110f;--deep:#0f1d18;--tile:#14251f;--edge:#2a3d35;--edge2:#3b5048;--tx:#ecf1ec;--tx2:#a9b7af;--ball:#cde84a;--ballhi:#ddf274;--ballink:#12180a;--court:#164e8c;--run:#0f3a6b;--out:cubic-bezier(.23,1,.32,1);--io:cubic-bezier(.77,0,.175,1)}
