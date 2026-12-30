@@ -62,6 +62,17 @@ const rl=$('#relay');if(rl){const v=$$('.see .ph',rl),b=$('.arc circle',rl),set=
 ulang($('#co'),el=>{const S=$$('.sc',el);if(S.some(s=>s.getAnimations().length))return;S.forEach((s,i)=>s.animate([{opacity:0,transform:'scale(1.3)'},{opacity:1,transform:'none'}],{duration:260,delay:500+i*650,easing:OUT,fill:'backwards'}))},.8);
 // ---- bagan: terisi dari babak awal sampai Final
 ulang($('#bg'),el=>{const R=$$('rect',el),T=$$('text',el),D=[0,120,240,360,800,900,1350,1450];if(R[0].getAnimations().length||R.at(-1).getAnimations().length)return;R.forEach((r,i)=>{r.animate([{fill:'#f1f5f2'},{fill:'#164e8c'}],{duration:260,delay:300+D[i],fill:'backwards'});T[i].animate([{fill:'#52625a'},{fill:'#fff'}],{duration:260,delay:300+D[i],fill:'backwards'})})},.8);
+// ---- kas: tagihan sudah dibagikan, pembayaran masuk satu per satu sampai garisnya penuh dan "Perkiraan untung" jadi "Untung"
+const kb=$('#kbayar');if(kb&&!calm){const P=$$('.ph',kb),h=$('.hp',kb),awal=h.getAttribute('aria-label');let jalan=false;
+  const lihat=i=>P.forEach((p,j)=>p.style.visibility=i===j?'visible':'hidden');
+  const main=async()=>{if(jalan)return;jalan=true;lihat(0);h.setAttribute('aria-label',awal);await wait(700);
+    for(let i=0;i<P.length-1;i++){const p=P[i],r=$$('.k-row',p)[i],k=[$('.k-sw',r),$('.k-c',r),$('.k-net .be',p)];
+      // sakelar, kotak pemain, dan kotak di garis terisi bersamaan; angkanya menyusul dari keadaan berikutnya
+      k[0].classList.add('on');k.slice(1).forEach(e=>e.classList.replace('be','lu'));await wait(260);lihat(i+1);
+      k[0].classList.remove('on');k.slice(1).forEach(e=>e.classList.replace('lu','be'));
+      if(i<P.length-2)await wait(360)}
+    $('.k-top',P.at(-1)).animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:260,easing:OUT});h.setAttribute('aria-label',h.dataset.akhir);await wait(1200);jalan=false};
+  once(kb,main,.6);kb.addEventListener('pointerenter',e=>e.pointerType==='mouse'&&h.getAttribute('aria-label')!==awal&&main())}
 // ---- penutup: satu reli padel tanpa henti dengan beberapa jenis pukulan; berhenti saat tidak terlihat
 const end=$('.end');if(end&&!calm){const b=$('#reli',end),N=12,mq=matchMedia('(max-width:760px)');let A=[],lihat=false;
   // tiap baris satu titik sentuh dan jalan menuju titik berikutnya: [x lantai, y lantai, tinggi, lama ms, lambung, belok, putaran]
