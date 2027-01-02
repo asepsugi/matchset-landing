@@ -1,9 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://matchset.id/</loc></url>
-  <url><loc>https://matchset.id/harga/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://matchset.id/</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://matchset.id/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://matchset.id/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://matchset.id/en/"/>
+  </url>
+  <url><loc>https://matchset.id/harga/</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://matchset.id/harga/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://matchset.id/en/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://matchset.id/en/pricing/"/>
+  </url>
   <url><loc>https://matchset.id/syarat/</loc></url>
   <url><loc>https://matchset.id/privasi/</loc></url>
   <url><loc>https://matchset.id/refund/</loc></url>
-  <url><loc>https://matchset.id/kontak/</loc></url>
+  <url><loc>https://matchset.id/kontak/</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://matchset.id/kontak/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://matchset.id/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://matchset.id/en/contact/"/>
+  </url>
+  <url><loc>https://matchset.id/en/</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://matchset.id/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://matchset.id/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://matchset.id/en/"/>
+  </url>
+  <url><loc>https://matchset.id/en/pricing/</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://matchset.id/harga/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://matchset.id/en/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://matchset.id/en/pricing/"/>
+  </url>
+  <url><loc>https://matchset.id/en/contact/</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://matchset.id/kontak/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://matchset.id/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://matchset.id/en/contact/"/>
+  </url>
 </urlset>
